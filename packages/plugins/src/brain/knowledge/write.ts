@@ -56,6 +56,7 @@ function errorCode(error: unknown): string {
   return [
     "connector_unavailable",
     "connector_auth_required",
+    "connector_auth_not_configured",
     "connector_tool_denied",
     "connector_args_invalid",
     "connector_not_assigned",

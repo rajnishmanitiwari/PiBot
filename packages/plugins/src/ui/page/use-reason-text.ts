@@ -20,6 +20,7 @@ const reasonKeys: Record<string, TranslationKey> = {
   connector_call_failed: "connectors.useReason.call_failed",
   capability_served_elsewhere: "connectors.useReason.served_elsewhere",
   connector_auth_required: "connectors.useReason.auth_required",
+  connector_auth_not_configured: "connectors.useReason.auth_not_configured",
   // Refusals by policy, approval or the run.
   connector_read_only_mode: "policy.reason.connector_read_only_mode",
   connector_confirmation_required: "policy.reason.connector_confirmation_required",

@@ -1,4 +1,4 @@
-import { failureReasonKey } from "@pibot/i18n";
+import { createTranslator, failureReasonKey, runErrorText } from "@pibot/i18n";
 import { describe, expect, it } from "vitest";
 import { connectionUseReasonKey } from "./use-reason-text.ts";
 
@@ -18,6 +18,15 @@ describe("connectionUseReasonKey", () => {
   it("resolves the failure text for receipts and error surfaces", () => {
     expect(failureReasonKey("connector_auth_not_configured")).toBe(
       "connectors.failure.connector_auth_not_configured",
+    );
+  });
+
+  it("points the failure text at the connection's authorization setting", () => {
+    expect(runErrorText("connector_auth_not_configured", createTranslator("en"))).toBe(
+      "Authorization isn't set up for this connection. Choose an authorization method in its settings.",
+    );
+    expect(runErrorText("connector_auth_not_configured", createTranslator("zh"))).toBe(
+      "此连接尚未设置授权方式。请在连接设置中选择一种授权方式。",
     );
   });
 

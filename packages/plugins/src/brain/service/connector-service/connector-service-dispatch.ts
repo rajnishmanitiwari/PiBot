@@ -385,6 +385,8 @@ export async function dispatchCheckedStep(
     // A connection with no auth kind has no sign-in to offer: an auth failure there
     // means authorization was never configured, not that it expired. Report and throw
     // the distinct code instead of the sign-in prompt, and do not mark needs_auth.
+    // An authentication rejection means the server did not run the tool, so the
+    // outcome is known even when the call had already been dispatched.
     const authNotConfigured = (() => {
       if (!(error instanceof ConnectorAuthenticationError)) return false;
       try {
@@ -414,7 +416,6 @@ export async function dispatchCheckedStep(
     if (error instanceof ConnectorCallError) throw error;
     if (error instanceof ConnectorAuthenticationError) {
       if (authNotConfigured) {
-        if (dispatched) throw new ConnectorCallError("unknown");
         throw new ConnectorToolError("connector_auth_not_configured");
       }
       try {

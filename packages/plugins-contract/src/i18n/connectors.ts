@@ -382,7 +382,7 @@ export const connectorsZh = {
     "旧插件的密钥引用无法安全升级，请重新导入并配置此插件。",
   "connectors.failure.auth_required": "需要登录授权才能使用",
   "connectors.failure.connector_auth_not_configured":
-    "此连接没有配置授权方式，无法调用需要授权的工具。请先配置 OAuth 或 API 密钥。",
+    "此连接尚未设置授权方式。请在连接设置中选择一种授权方式。",
   "connectors.paste.label": "粘贴连接信息",
   "connectors.paste.placeholder": "粘贴服务网址、本机启动命令或 MCP 配置",
   "connectors.paste.argument": "命令选项 {index}",
@@ -915,7 +915,7 @@ export const connectorsEn: Record<keyof typeof connectorsZh, string> = {
     "The legacy plugin's secret references could not be upgraded safely. Re-import and configure this plugin.",
   "connectors.failure.auth_required": "Sign in and authorize this connection to use it.",
   "connectors.failure.connector_auth_not_configured":
-    "Authorization is not configured for this connection. Set up OAuth or an API key before calling tools that need it.",
+    "Authorization isn't set up for this connection. Choose an authorization method in its settings.",
   "connectors.paste.label": "Paste connection details",
   "connectors.paste.placeholder": "Paste a service URL, a local command, or an MCP configuration",
   "connectors.paste.argument": "Command option {index}",
